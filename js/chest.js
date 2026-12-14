@@ -81,7 +81,9 @@
   // assets/textures/chest.png and the chests use it instead of the drawn one.
   // Each entry is [x, y, width, height, flipX, flipY] on that sheet. The
   // in-game model is drawn upside down, so the side faces are flipped.
-  const ATLAS_URL = "assets/textures/chest.png";
+  // Embedded copy of assets/textures/chest.png: a data URL never taints the
+  // canvas, so the real texture also works when the page is opened from disk.
+  const ATLAS_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAt1BMVEUAAADNzc3CwsKlpaWRkZGGhoareS2kcienbh92dnaiayOVbC6QZiqPaR2SYyOOYSaLYiSEYi9/XyKFXB+CWyaIWRl3WjB5WCVzVi51VCl3UBxpUilzTx5hSSdhQRZUPhZGPjJFPTFFPC9EPDBBOy9FNRo3MSc2MCY4LyU2LyU1LyZILAAzLiUyLSZEKQBDJwBDJgAsJx8sJx45JgArJh8sJR0qJR4qJR0oJB0nIx4hHRcfHBcAAACxS+QpAAAAAXRSTlMAQObYZgAAAj9JREFUeNrtlV2T0yAYhVPrvmQDCRbd+lFt49qyS8CkNm6zfvz/3yXQiYSZdvtavfAiZyid5+bAHOAkSSbTyTTp1an7qrqvlFLV58rElBzX9fVzO3qSMyEodYPRmYzppMHUjp4k1brVrVNNpaQAOeROhJ4yuLp6ZkdPijfb7bZx2nKleJplWeqUcXXCYDqd2NGTZLXWfv26ZkYyAuDXJ4SZBCMj2lbXtXVotDBG5DkQYh1SECgDn0HTautRa2pcBmkO1oMAxRmoYnvIwM6FUkV2yMDOhULuoNY+hEZrdwoEfAgpAJXIDNzm29qqdRm4zefEKsdm4EL0N6GpmZQuRH8TUsJwO6h4Y9VnUPHU6s8ymBWMCScmZiYmlMFXY4yUd0Y6PcaUHNcPY+6sjLSTWg/JHKPdbvfFU1iTsUII/+SEKM/Sarl67Sk0gEuoz+rTWbpZrW48Jb0eISUA7sZblUOCo/Ti5YHC1Smd1h/tb70u8ZREurTSglCVhlFcYpL+/C2KM4hLTPFgwBXKIC4xyYIBstLiEjMiGAicQVxiUQY4g7jEVBEM0JUWSuyiU4hK7JIM4hKTAwNkpcUlVvFg8B9X2vf9t33XdfuH/f6h6/AU1pxRJmhfW0OiT1IwoCR3ghwASjyFCuFZH3ua3g4pe5JCJzJCnLN/ACWegoGA1D9fsPMaT8GA+qcH7vZDiaeQwSvOeVEU3Ol2SMUxerdcvvcUTmE+n79dLBb27828PEubzeaDp7//No4aNWrUqH+vXxZiq7hcMskHAAAAAElFTkSuQmCC";
   const ATLAS = {
     // lid: 14×5×14 box at (0,0)
     lidTop:   [28, 0, 14, 14, false, true],
