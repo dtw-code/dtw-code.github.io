@@ -1,0 +1,82 @@
+# Ghazanfar Ali Ahmed
+
+> Crafting apps and agents, one block at a time. Based in India.
+
+B.Tech Computer Science undergraduate building systems that survive failure: crash-safe write paths, versioned schema migrations and server-authoritative real-time multiplayer. Six months shipping a production Flutter app on Supabase at an early-stage startup. Focused on solving real problems with mobile apps and automated workflows for AI agents.
+
+## Experience
+- Software Developer Intern, Frunest (May 2026 – Oct 2026)
+  - Built the delivery-partner Flutter app (view, accept and complete orders) on Supabase (PostgreSQL).
+  - Replaced the paid Maps API with one-tap navigation from coordinates already in the database, removing that cost entirely.
+  - Tracked order and partner state across the delivery lifecycle, adding OTP verification at handoff to stop false completions.
+
+## Education
+- B.Tech in Computer Science, Kalinga Institute of Industrial Technology (KIIT) (2028)
+  - CGPA: 8.7 / 10
+  - Coursework: Data Structures and Algorithms, Operating Systems, DBMS, Computer Networks, Computer Architecture, OOP
+
+## Projects
+- FinanceManager: It does the typing, the maths and the remembering for you. https://github.com/dtw-code/FinanceManager
+  - A single-file local SQLite app for Android. Bank SMS and alert notifications become expenses on the phone, you can log by voice, and an assistant answers money questions from your own data. Your transactions never leave the device.
+  - Native listeners parse bank SMS and alerts into expenses, with dedup indexes so nothing is counted twice.
+  - Hold the orb and say "spent 250 on lunch yesterday": a confirmation card appears before anything is written.
+  - A tool-calling agent with 33 typed tools behind a write gate. Every rupee figure comes from a deterministic calculator, and a grounding check verifies each answer.
+  - Every write is logged to an audit table with a one-tap undo.
+  - Built with: Flutter, Dart, Kotlin, SQLite, Tool-calling agent
+- HOLOCRON: Codeforces says you failed test 3. This says why you keep failing it. https://github.com/dtw-code/holocron-forensics
+  - Give it a Codeforces handle and it reads that programmer's entire public history, then returns an evidence-backed mistake profile: what they get wrong, how often, on which concepts and under what conditions. Built for HOLOCRON 2026, Problem Statement 2.
+  - Automated mistake classification over a 12-tag taxonomy, with every claim traceable to submissions.
+  - Recurring-error clusters, contest behaviour, difficulty cliffs and time-pressure analysis.
+  - Improvement reports that pair each pattern with a statistic, the evidence and an objective.
+  - No login, no uploads, no API key, and designed so it cannot be used to cheat.
+  - Built with: Python, TypeScript, REST API, Data analysis
+- Experiment Guardian: An A/B experiment ran. Now what? https://github.com/dtw-code/Flagsmith
+  - Experiment Guardian reads the numbers, decides whether the variation won, rolls it out or back, then deletes the dead feature flag and removes the leftover branches from the code. It asks your permission before every step that changes anything.
+  - The verdict is plain Python: Wilson bounds, sample-size floors and freshness gates. No model decides.
+  - A model writes the cleanup diff, and your repository's own tests judge it.
+  - Approval tokens are bound to the exact plan and evidence, so they expire if the numbers move.
+  - Run for real on a live Flagsmith project: three flags retired through PRs merged by a human.
+  - Built with: Python, Flagsmith API, GitHub API, LLM
+- Bundled IQ: Two players, one queue, a race to out-think each other. https://github.com/dtw-code/math_multiplayer_frontend
+  - The cross-platform Flutter client for a real-time 1v1 game platform. Players are matched through a FIFO queue, enter a synchronised countdown, and race in Flash-Anzan mental arithmetic or speed 6×6 Sudoku, all validated by an authoritative Node.js server.
+  - Flicker Fomo: 8 numbers flash 1.25s each, then a 5-second window to type the sum. Three rounds.
+  - Each player gets a different sequence, so screen-peeking doesn't help.
+  - Socket.IO keeps both clients in sync to within a second.
+  - Scores, timers and puzzle solutions are checked only on the server.
+  - Built with: Flutter, Dart, Provider, Socket.IO, Supabase Auth
+- GI Tract Detection: Finds the frames that matter in hours of capsule-endoscopy video. https://github.com/dtw-code/gi_tract
+  - A capsule camera records tens of thousands of frames, and almost all of them are healthy tissue. This pipeline screens each frame with a YOLOv8 classifier (normal or abnormal), then runs a YOLOv8 detector on the abnormal ones to name and box the finding, so a reviewer only looks at what needs attention. Built on the Kvasir-Capsule dataset. A research and learning project, not a medical device.
+  - Stage 1: a yolov8-cls model sorts frames into normal and abnormal; anatomical landmarks like the pylorus stay "normal" so valves aren't flagged as disease.
+  - Stage 2: a YOLOv8 detector boxes 11 finding types, from ulcers and angiectasia to polyps and fresh blood.
+  - Trained on 47,238 labelled Kvasir-Capsule images, with class weighting for the 9:1 normal-to-abnormal imbalance.
+  - Video-level splits, so near-identical neighbouring frames never leak from training into testing.
+  - Built with: Python, YOLOv8, PyTorch, Kvasir-Capsule, Computer vision
+- All projects: https://dtw-code.github.io/projects.html (more on GitHub: https://github.com/dtw-code?tab=repositories)
+
+## Skills
+- Languages: Java, Python, C, Dart, JavaScript, SQL
+- Frameworks: Flutter, Node.js, Express.js, Provider, Socket.IO, Starlette
+- Databases & Cloud: SQLite, PostgreSQL (Supabase), Firebase (Firestore, Auth, FCM), MongoDB, GCP
+- Tools & Testing: Git, GitHub, pytest, flutter_test, REST APIs, WebSockets, Postman
+
+## Tools in use
+- Python: HOLOCRON · Experiment Guardian. pytest, Starlette, analysis pipelines.
+- Java: OOP and data structures. 150+ DSA problems on NeetCode.
+- C: Systems programming. Operating systems coursework.
+- Dart: FinanceManager · Bundled IQ. Frunest delivery app.
+- Flutter: Shipped a production app at Frunest. 572 tests in FinanceManager.
+- Supabase: PostgreSQL behind the Frunest app. Auth for Bundled IQ.
+- SQLite: 10 versioned migrations. Crash-safe undo log.
+- Socket.IO: Real-time 1v1 matchmaking. Server-authoritative scoring.
+- Tool-calling Agents: 33 typed tools behind a write gate. Every number computed in code.
+
+## Achievements
+- 150+ data structures and algorithms problems solved on NeetCode.
+- Hackathons: Adobe India Hackathon, Flipkart GRiD, HackerRank Orchestrate, WeMakeDevs Toggle Wars, Smart India Hackathon, HOLOCRON 2026.
+
+## Links
+- Website: https://dtw-code.github.io/
+- GitHub: https://github.com/dtw-code
+- LinkedIn: https://www.linkedin.com/in/ghazanfar-ahmed
+- Email: ghazanfarahmed2006@gmail.com
+- Résumé (PDF): https://dtw-code.github.io/assets/docs/Ghazanfar_Ali_Ahmed_Resume.pdf

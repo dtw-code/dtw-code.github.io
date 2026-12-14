@@ -1,0 +1,272 @@
+/* =============================================================
+   Projects page: loot chests + reveal dialog
+============================================================= */
+.projects-page {
+  max-width: 982px;
+  margin: 0 auto;
+  padding: 72px 16px 0;
+}
+@media (min-width: 900px) { .projects-page { zoom: 0.8; } }
+
+.projects-topbar { display: flex; align-items: center; justify-content: space-between; }
+.chip-btn.page-sound { position: static; }
+:root[data-theme="light"] .chip-btn.page-sound { background: #eeeae4; color: #6b4f2a; }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 18px; font-weight: 500; }
+.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.projects-header { margin-top: 56px; }
+.projects-header h1 { font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; }
+.projects-header p { margin-top: 28px; font-size: 22px; line-height: 1.35; color: var(--text); opacity: 0.85; }
+
+.top { margin-top: 110px; }
+.top-title { display: flex; align-items: center; gap: 14px; font-size: 36px; font-weight: 600; }
+@media (min-width: 900px) { .top-title { margin-left: -20px; } }
+
+.chest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 24px;
+  margin-top: 64px;
+}
+.chest-grid > .chest-slot { flex: 0 0 calc((100% - 48px) / 3); }
+.chest-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 0 8px;
+  border-radius: 20px;
+  transition: transform 0.2s;
+}
+.chest-slot:hover { transform: translateY(-4px); }
+.chest-slot:focus-visible { outline: 2px solid var(--c4); outline-offset: 4px; }
+.chest-name { font-size: 16px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+.chest-slot:hover .chest-name, .chest-slot.is-active .chest-name { color: var(--text); }
+
+.projects-page .all-projects-row { margin-top: 72px; }
+
+/* ---- the chest (CSS 3D) ---------------------------------------------- */
+.chest {
+  --w: 126px;   /* width = depth (14 texels × 9) */
+  --hb: 90px;   /* base height   (10 texels × 9) */
+  --hl: 45px;   /* lid height    (5 texels × 9) */
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 230px;
+}
+.chest-scene {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-30deg) rotateY(-45deg);
+}
+.chest-box { position: absolute; transform-style: preserve-3d; }
+.chest-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  backface-visibility: hidden;
+}
+.chest-base { --h: var(--hb); transform: translateY(calc(var(--hl) / 2)); }
+.chest-lid {
+  --h: var(--hl);
+  transform-origin: 0 calc(var(--hl) / 2) calc(var(--w) / -2);
+  transform: translateY(calc(var(--hb) / -2));
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.55, 1);
+}
+.chest.is-open .chest-lid { transform: translateY(calc(var(--hb) / -2)) rotateX(95deg); }
+
+.cf-front, .cf-back, .cf-left, .cf-right { width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); }
+.cf-front { transform: translateZ(calc(var(--w) / 2)); }
+.cf-back { transform: rotateY(180deg) translateZ(calc(var(--w) / 2)); }
+.cf-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.cf-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.cf-top, .cf-bottom { width: var(--w); height: var(--w); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
+.cf-top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.cf-bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+
+/* Inside the chest: dark hollow with a plank rim */
+.chest-inside {
+  background: #140c05;
+  box-shadow: inset 0 0 0 9px #2f1f0c, inset 0 0 0 13px #8d6029, inset 0 0 0 17px #3a2610;
+}
+
+/* Silver latch on the lid front, hanging over the seam */
+.chest-latch {
+  position: absolute;
+  left: 54px;
+  top: 27px;
+  width: 18px;
+  height: 36px;
+  background: linear-gradient(90deg, #e9e9e9 0 50%, #b9b9b9 50% 100%);
+  box-shadow: inset 0 0 0 3px #6c6c6c, inset 0 -9px 0 3px #8f8f8f, 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.chest-inside.is-textured { box-shadow: none; background-color: transparent; background-size: 100% 100%; }
+.chest-latch.is-textured {
+  background-color: transparent;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.chest-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 170px;
+  height: 46px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), transparent);
+}
+:root[data-theme="light"] .chest-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.18), transparent); }
+.chest-sparks { position: absolute; left: 50%; top: 40%; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.chest-sparks i { position: absolute; left: -3px; top: -3px; image-rendering: pixelated; }
+
+/* ---- reveal dialog ---------------------------------------------------- */
+.loot[hidden] { display: none; }
+.loot-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px) saturate(80%);
+  -webkit-backdrop-filter: blur(18px) saturate(80%);
+  animation: lootFade 0.2s ease both;
+}
+:root[data-theme="light"] .loot-backdrop { background: rgba(245, 245, 247, 0.55); }
+.loot-center {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+}
+.loot-window {
+  pointer-events: auto;
+  width: min(720px, 100%);
+  max-height: min(820px, calc(100dvh - 48px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(22, 22, 24, 0.86);
+  backdrop-filter: blur(40px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  animation: lootPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+:root[data-theme="light"] .loot-window {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(252, 252, 253, 0.88);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+@keyframes lootFade { from { opacity: 0; } }
+@keyframes lootPop { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
+
+.loot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 18px 14px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+:root[data-theme="light"] .loot-bar { border-bottom-color: rgba(0, 0, 0, 0.08); }
+.loot-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.loot-title-row h2 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+.loot-lang { padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.loot-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.loot-close:hover { color: var(--text-strong); background: var(--card-bg); }
+
+.loot-body { overflow-y: auto; padding: 22px 24px 8px; }
+.loot-shot {
+  position: relative;
+  display: block;
+  margin-bottom: 20px;
+  aspect-ratio: 2 / 1;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0b0c;
+}
+.loot-shot .mock { position: absolute; inset: 0; }
+.loot-tagline { font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--text-strong); }
+.loot-about { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.loot-sub { margin-top: 22px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.loot-highlights { display: grid; gap: 8px; margin-top: 10px; }
+.loot-highlights li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.5; }
+.loot-highlights li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: #e4bd66;
+}
+.loot-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.loot-stack li {
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  font-size: 13.5px;
+}
+.loot-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 24px 20px; }
+.loot-primary, .loot-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.loot-primary { background: var(--text-strong); color: var(--bg); }
+.loot-secondary { border: 1px solid var(--border); color: var(--text-strong); }
+.loot-primary:hover, .loot-secondary:hover { transform: translateY(-1px); opacity: 0.9; }
+
+@media (max-width: 899px) {
+  .chest-grid > .chest-slot { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 760px) {
+  .projects-page { padding-top: 32px; }
+  .projects-header { margin-top: 32px; }
+  .projects-header h1 { font-size: 40px; }
+  .projects-header p { margin-top: 16px; font-size: 18px; }
+  .projects-header p br { display: none; }
+  .top { margin-top: 56px; }
+  .top-title { margin-left: 0; font-size: 26px; }
+  .chest-grid { gap: 16px 8px; margin-top: 40px; }
+  .chest-grid > .chest-slot { flex-basis: calc((100% - 8px) / 2); }
+  .chest-slot > .chest { zoom: 0.7; }
+  .loot-center { padding: 12px; align-items: flex-end; }
+  .loot-window { max-height: calc(100dvh - 24px); }
+  .loot-body { padding: 18px 18px 6px; }
+  .loot-actions { padding: 14px 18px 18px; }
+  .loot-shot .mock { right: auto; bottom: auto; width: 166.7%; height: 166.7%; transform: scale(0.6); transform-origin: 0 0; }
+}
